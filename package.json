@@ -1,0 +1,9 @@
+{
+  "name": "sypo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Sypo website and its early compiler",
+  "type": "module",
+  "bin": { "sypo": "bin/sypo.js" },
+  "scripts": { "test": "node --test" }
+}

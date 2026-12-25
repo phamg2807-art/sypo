@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sypo playground</title>
+  <meta name="description" content="Write Sypo code in your browser and run it straight away.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sheet">
+    <header class="site-header row">
+      <a class="brand" href="index.html">Sypo</a>
+      <div>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="learn.html">Learn</a>
+          <a href="play.html" aria-current="page">Play</a>
+          <a href="compare.html">Compare</a>
+          <a href="roadmap.html">Roadmap</a>
+        </nav>
+        <button class="theme-toggle" type="button" hidden>Dark mode</button>
+      </div>
+    </header>
+
+    <main id="main">
+<section class="row">
+  <div class="note">Early version</div>
+  <div>
+    <h1>Playground</h1>
+    <p class="lead">Write Sypo here and run it. Everything happens in your browser, and your code is kept on this device.</p>
+    <div class="play-tools">
+      <label for="example">Example</label>
+      <select id="example">
+          <option value="">Choose one</option>
+          <option value="lesson-1">1. Your first app</option>
+          <option value="lesson-2">2. Showing text</option>
+          <option value="lesson-3">3. Remembering a value</option>
+          <option value="lesson-4">4. Making a button</option>
+          <option value="lesson-5">5. Kinds of values</option>
+          <option value="lesson-6">6. Making a choice</option>
+          <option value="lesson-7">7. Working with lists</option>
+          <option value="lesson-8">8. When a value may be missing</option>
+      </select>
+      <button class="button" id="run" type="button">Run</button>
+    </div>
+    <div class="play">
+      <div>
+        <div class="editor code">
+          <div class="editor-layers">
+          <pre aria-hidden="true"><code id="colours"></code></pre>
+          <textarea id="source" aria-label="Sypo code" aria-describedby="keys" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">app "Counter"
+remember count = 0
+screen {
+	show "Taps so far: {count}"
+	button "Tap here" {
+		count = count + 1
+	}
+}
+</textarea>
+          </div>
+        </div>
+        <p class="hint" id="keys">Ctrl + Enter runs the app. Tab indents. Press Esc, then Tab, to leave the editor.</p>
+        <p id="status" role="status"></p>
+        <ul class="mistakes" id="mistakes"></ul>
+      </div>
+      <div class="phone" role="group" aria-label="Your app">
+        <p class="phone-title" id="app-name"></p>
+        <div class="phone-screen" id="app"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row">
+  <div class="note">For the curious</div>
+  <div>
+    <h2>What the compiler made</h2>
+    <details class="try">
+      <summary>Show the JavaScript</summary>
+      <div class="code"><pre tabindex="0"><code id="output"></code></pre></div>
+    </details>
+    <p>Save your app as one HTML file that opens in any browser.</p>
+    <p><button class="button" id="download" type="button">Download app.html</button></p>
+  </div>
+</section>
+
+<section class="row">
+  <div class="note"><span class="tag">Not possible yet</span></div>
+  <div>
+    <h2>What Sypo cannot do yet</h2>
+    <p>Apps cannot ask people to type, change the items in a list, use functions or have a second screen. See the <a href="roadmap.html">roadmap</a>.</p>
+  </div>
+</section>
+    </main>
+
+    <footer class="site-footer row">
+      <div class="note">Status</div>
+      <div>Sypo is an early experiment. A first compiler works for small apps, and the language will still change.</div>
+    </footer>
+  </div>
+  <script type="module" src="js/play.js"></script>
+</body>
+</html>

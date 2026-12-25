@@ -21,6 +21,7 @@
         <nav aria-label="Main">
           <a href="index.html">Home</a>
           <a href="learn.html" aria-current="page">Learn</a>
+          <a href="play.html">Play</a>
           <a href="compare.html">Compare</a>
           <a href="roadmap.html">Roadmap</a>
         </nav>
@@ -34,7 +35,7 @@
   <div>
     <h1>Learn Sypo</h1>
     <p class="lead">Eight short lessons with one idea in each. You do not need to have written code before.</p>
-    <p>You cannot run these examples yet, so read each one and predict what it does. Lessons 5 to 8 use <span class="tag">Proposed syntax</span>, which may change.</p>
+    <p>Read each example, predict what it does, then open it in the playground to check. Lessons 5 to 8 use <span class="tag">Proposed syntax</span>, which may change.</p>
     <ol class="contents">
       <li><a href="#first-app">Your first app</a></li>
       <li><a href="#show">Showing text</a></li>
@@ -60,6 +61,7 @@ screen {
 }</code></pre>
 </figure>
     <p>The app is called Hello, and its screen has one line of text.</p>
+    <p><a href="play.html#lesson-1">Run lesson 1 in the playground</a></p>
     <div class="try">
       <strong>Your turn.</strong> Change the app so that it greets you by name.
       <details>
@@ -88,6 +90,7 @@ screen {
 }</code></pre>
 </figure>
     <p>Two lines of text appear, in the same order as the code.</p>
+    <p><a href="play.html#lesson-2">Run lesson 2 in the playground</a></p>
     <div class="try">
       <strong>Your turn.</strong> Add a third line that says “Bring a ruler”.
       <details>
@@ -118,6 +121,7 @@ screen {
 }</code></pre>
 </figure>
     <p>The screen says “Your score is 5”. If <code>score</code> changes, the text changes too.</p>
+    <p><a href="play.html#lesson-3">Run lesson 3 in the playground</a></p>
     <div class="try">
       <strong>Your turn.</strong> Remember a second value, <code>best</code>, that starts at 9. Show it on its own line.
       <details>
@@ -153,6 +157,7 @@ screen {
 }</code></pre>
 </figure>
     <p>Each tap adds 1, and the text updates by itself.</p>
+    <p><a href="play.html#lesson-4">Run lesson 4 in the playground</a></p>
     <div class="try">
       <strong>Your turn.</strong> Add a second button that sets the count back to 0.
       <details>
@@ -182,10 +187,11 @@ screen {
     <h2>Kinds of values</h2>
     <p>Every value has a type, such as <code>Number</code> or <code>Text</code>. Sypo looks at the first value and works the type out. You can also write the type yourself.</p>
 <figure class="code">
-<pre tabindex="0"><code data-lang="sypo">remember age = 17			 // Sypo works out: Number
-remember name: Text = "Linh"  // You say: Text</code></pre>
+<pre tabindex="0"><code data-lang="sypo">remember age = 17 // Sypo works out: Number
+remember name: Text = "Linh" // You say: Text</code></pre>
 </figure>
-    <p>A name keeps its type. Setting <code>age = "seventeen"</code> would be reported as a mistake before the app runs.</p>
+    <p>A name keeps its type. Setting <code>age = "seventeen"</code> is reported as a mistake before the app runs.</p>
+    <p><a href="play.html#lesson-5">Run lesson 5 in the playground</a></p>
     <div class="try">
       <strong>Your turn.</strong> What type would Sypo work out for <code>remember city = "Huế"</code>?
       <details>
@@ -210,6 +216,7 @@ remember name: Text = "Linh"  // You say: Text</code></pre>
 }</code></pre>
 </figure>
     <p>With a score of 7 you see “You passed”. With a score of 3 you see “Try again”.</p>
+    <p><a href="play.html#lesson-6">Run lesson 6 in the playground</a></p>
     <div class="try">
       <strong>Your turn.</strong> What appears when the score is exactly 5?
       <details>
@@ -235,6 +242,7 @@ screen {
 }</code></pre>
 </figure>
     <p>Three lines appear: “Study Maths”, “Study Physics” and “Study English”.</p>
+    <p><a href="play.html#lesson-7">Run lesson 7 in the playground</a></p>
     <div class="try">
       <strong>Your turn.</strong> How many lines appear if you add <code>"History"</code> to the list?
       <details>
@@ -261,7 +269,8 @@ screen {
 	}
 }</code></pre>
 </figure>
-    <p><code>nickname</code> is empty here, so the screen says “Hi there”. Sypo would not let you use <code>nickname</code> as ordinary text until you check it.</p>
+    <p><code>nickname</code> is empty here, so the screen says “Hi there”. Sypo does not let you use <code>nickname</code> as ordinary text until you check it.</p>
+    <p><a href="play.html#lesson-8">Run lesson 8 in the playground</a></p>
     <div class="try">
       <strong>Your turn.</strong> What appears if <code>nickname</code> starts as <code>"Bi"</code>?
       <details>
@@ -275,9 +284,9 @@ screen {
 
     <footer class="site-footer row">
       <div class="note">Status</div>
-      <div>Sypo is still being designed. There is no compiler yet, so you cannot run Sypo code today.</div>
+      <div>Sypo is an early experiment. A first compiler works for small apps, and the language will still change.</div>
     </footer>
   </div>
-  <script src="js/highlight.js"></script>
+  <script type="module" src="js/highlight.js"></script>
 </body>
 </html>

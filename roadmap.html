@@ -21,6 +21,7 @@
         <nav aria-label="Main">
           <a href="index.html">Home</a>
           <a href="learn.html">Learn</a>
+          <a href="play.html">Play</a>
           <a href="compare.html">Compare</a>
           <a href="roadmap.html" aria-current="page">Roadmap</a>
         </nav>
@@ -30,10 +31,10 @@
 
     <main id="main">
 <section class="row">
-  <div class="note">Stage 1 of 4</div>
+  <div class="note">Three stages started</div>
   <div>
     <h1>Roadmap</h1>
-    <p class="lead">Sypo has four stages, and each one depends on the one before. We are on the first.</p>
+    <p class="lead">Sypo has four stages. The first three are under way, each with an early version you can try.</p>
     <p>There are no dates here, because we do not know them yet.</p>
   </div>
 </section>
@@ -53,7 +54,7 @@
     </div>
   </li>
   <li class="row">
-    <div class="note"><span class="tag">Not started</span></div>
+    <div class="note"><span class="tag is-active">Early version</span></div>
     <div>
       <h2>2. Compiler</h2>
       <p>Build the program that checks Sypo code and translates it into JavaScript.</p>
@@ -61,19 +62,20 @@
         <li>Read <code>.sp</code> files and understand their structure</li>
         <li>Work out types and explain mistakes in plain language</li>
         <li>Produce JavaScript that a browser can run</li>
+        <li>Still to do: more than one screen, typing into the app, changing lists, and functions</li>
       </ul>
-      <p><span class="done-when">Finished when</span> the counter app on the home page runs from real Sypo code.</p>
+      <p><span class="done-when">Finished when</span> it can build the example apps from stage 1. The counter app on the home page already runs from real Sypo code.</p>
     </div>
   </li>
   <li class="row">
-    <div class="note"><span class="tag">Not started</span></div>
+    <div class="note"><span class="tag is-active">Early version</span></div>
     <div>
       <h2>3. Try it on the web</h2>
       <p>Let people write Sypo in a browser, with nothing to install.</p>
       <ul>
-        <li>An editor with the running app beside it</li>
+        <li>An editor with the running app beside it, <a href="play.html">ready to try</a></li>
         <li>Lessons with examples you can change and run</li>
-        <li>Apps that install on a phone or computer</li>
+        <li>Still to do: apps that install on a phone or computer</li>
       </ul>
       <p><span class="done-when">Finished when</span> a beginner can finish lesson 1 and see their own app run.</p>
     </div>
@@ -96,9 +98,9 @@
 
     <footer class="site-footer row">
       <div class="note">Status</div>
-      <div>Sypo is still being designed. There is no compiler yet, so you cannot run Sypo code today.</div>
+      <div>Sypo is an early experiment. A first compiler works for small apps, and the language will still change.</div>
     </footer>
   </div>
-  <script src="js/highlight.js"></script>
+  <script type="module" src="js/highlight.js"></script>
 </body>
 </html>

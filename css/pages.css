@@ -25,16 +25,59 @@
 }
 .phone-title { margin: 0; padding: 1.1rem 1.25rem 0.8rem; border-bottom: 1px solid var(--rule); font-weight: 600; text-align: center; }
 .phone-screen { display: grid; align-content: center; justify-items: center; gap: 1.25rem; min-height: 20rem; padding: 1.25rem; }
-.phone-screen p { margin: 0; padding: 0.25rem 0.6rem; font-size: 1.1875rem; font-variant-numeric: tabular-nums; }
-.phone-button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
-.phone-button:active { transform: translateY(2px); }
+.phone-screen p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; text-align: center; padding: 0.25rem 0.6rem; font-size: 1.1875rem; font-variant-numeric: tabular-nums; }
+.phone-screen button {
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.phone-screen button:active { transform: translateY(2px); }
 .phone .is-linked { background-color: var(--mark); }
-.phone-button.is-linked { background-color: var(--ink); box-shadow: 0 0 0 4px var(--paper), 0 0 0 8px var(--ink); }
+.phone-screen button.is-linked { background-color: var(--ink); box-shadow: 0 0 0 4px var(--paper), 0 0 0 8px var(--ink); }
 
 /* Home: goals */
 .goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 3rem; margin-top: 2rem; }
 .goals dt { font-size: 1.1875rem; font-weight: 600; }
 .goals dd { margin: 0.35rem 0 0; }
+
+/* Play: a see-through textarea lies exactly on top of the coloured code. */
+.play-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.play-tools select { flex: 0 1 19rem; width: 0; min-width: 9rem; min-height: 48px; padding: 0 0.75rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--paper); color: var(--text); font: inherit; }
+.play { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; margin-top: 1.25rem; }
+.play .phone-screen { align-content: start; padding-top: 2rem; }
+.editor-layers { position: relative; width: max-content; min-width: 100%; }
+.editor { margin: 0; border: 1px solid var(--muted); overflow: auto; max-height: 36rem; }
+.editor:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.editor pre { width: max-content; min-width: 100%; min-height: calc(var(--cell) * 14); border: 0; overflow: visible; }
+.editor textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--cell);
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  background: none;
+  color: transparent;
+  caret-color: var(--text);
+  font: 0.9375rem/var(--cell) "JetBrains Mono", ui-monospace, monospace;
+  font-variant-ligatures: none;
+  tab-size: var(--cell);
+  white-space: pre;
+}
+.editor .has-mistake { background: linear-gradient(var(--red), var(--red)) 0 100% / 100% 2px no-repeat; }
+.hint { color: var(--muted); font-size: 0.9375rem; }
+.mistakes { padding: 0; list-style: none; }
+.mistakes li { margin-top: 0.5rem; }
+.mistakes button { padding: 0.35rem 0.6rem; border: 1.5px solid var(--red); border-radius: 6px; background: none; color: var(--red); font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; }
 
 /* Learn */
 .contents { columns: 2; max-width: 40rem; padding-left: 1.4rem; }
@@ -65,9 +108,11 @@ tbody th { width: 22%; font-weight: 600; }
   .versus { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .demo, .goals { grid-template-columns: minmax(0, 1fr); }
+  .demo, .goals, .play { grid-template-columns: minmax(0, 1fr); }
   .demo, .goals { gap: 1.75rem; }
   .phone-screen { min-height: 13rem; }
+  /* 16px stops iPhones from zooming in when the editor gets focus. */
+  .editor code, .editor textarea { font-size: 1rem; }
   .contents { columns: 1; }
   .lesson { display: block; padding-left: var(--gap); }
   .lesson > .note { display: flex; align-items: center; gap: 0.9rem; }

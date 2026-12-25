@@ -21,6 +21,7 @@
         <nav aria-label="Main">
           <a href="index.html">Home</a>
           <a href="learn.html">Learn</a>
+          <a href="play.html">Play</a>
           <a href="compare.html" aria-current="page">Compare</a>
           <a href="roadmap.html">Roadmap</a>
         </nav>
@@ -33,10 +34,10 @@
   <div class="note">Same app, two languages</div>
   <div>
     <h1>Sypo and Rust</h1>
-    <p class="lead">Both versions show a number and a button that adds 1 to it. The Rust version works today. The Sypo version is a design.</p>
+    <p class="lead">Both versions show a number and a button that adds 1 to it. Both work today, but Rust is a mature language and Sypo is an early experiment.</p>
     <div class="versus">
 <figure class="code">
-<figcaption>Sypo, counter.sp <span class="tag">Not runnable yet</span></figcaption>
+<figcaption>Sypo, counter.sp <span class="tag">Early version</span></figcaption>
 <pre tabindex="0"><code data-lang="sypo">app "Counter"
 remember count = 0
 screen {
@@ -80,35 +81,35 @@ fn main() -&gt; eframe::Result {
   <div>
     <h2>What the extra Rust code does</h2>
     <p>Rust is a general-purpose language, so screens come from a library. The extra lines load that library, define where the count is kept, and open the window.</p>
-    <p>Sypo is being designed mainly for apps, so it can take care of those steps itself. The cost is less control over how they happen.</p>
+    <p>Sypo is made mainly for apps, so its compiler takes care of those steps. The cost is less control over how they happen.</p>
   </div>
 </section>
 
 <section class="row">
-  <div class="note"><span class="tag">Sypo column: goals</span></div>
+  <div class="note"><span class="tag">Sypo is early</span></div>
   <div>
     <h2>The main differences</h2>
     <table>
       <thead><tr><td></td><th scope="col">Sypo</th><th scope="col">Rust</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Can you use it today?</th><td data-label="Sypo">No. It is still being designed.</td><td data-label="Rust">Yes. It is mature, with a large set of libraries and tools.</td></tr>
-        <tr><th scope="row">Memory</th><td data-label="Sypo">Automatic. The plan is to rely on the JavaScript engine to clean up.</td><td data-label="Rust">You follow ownership and borrowing rules, which the compiler checks. In return you get precise control.</td></tr>
-        <tr><th scope="row">Missing values</th><td data-label="Sypo">No null. The proposed type is <code>maybe</code>.</td><td data-label="Rust">No null in ordinary code either. The type is <code>Option</code>.</td></tr>
+        <tr><th scope="row">Can you use it today?</th><td data-label="Sypo">Only for small experiments. It is new and will change.</td><td data-label="Rust">Yes. It is mature, with a large set of libraries and tools.</td></tr>
+        <tr><th scope="row">Memory</th><td data-label="Sypo">Automatic. The JavaScript engine cleans up for you.</td><td data-label="Rust">You follow ownership and borrowing rules, which the compiler checks. In return you get precise control.</td></tr>
+        <tr><th scope="row">Missing values</th><td data-label="Sypo">No null. The type is <code>maybe</code>.</td><td data-label="Rust">No null in ordinary code either. The type is <code>Option</code>.</td></tr>
         <tr><th scope="row">Types</th><td data-label="Sypo">Strict, and mostly worked out for you.</td><td data-label="Rust">Strict, and often worked out for you inside functions.</td></tr>
-        <tr><th scope="row">Screens</th><td data-label="Sypo">Part of the language.</td><td data-label="Rust">Added with a library. There are several to choose from.</td></tr>
-        <tr><th scope="row">Good fit</th><td data-label="Sypo">Small and medium apps, and people learning to code.</td><td data-label="Rust">Systems software, and apps that need close control of speed and memory.</td></tr>
+        <tr><th scope="row">Screens</th><td data-label="Sypo">Part of the language, with only text and buttons so far.</td><td data-label="Rust">Added with a library. There are several to choose from.</td></tr>
+        <tr><th scope="row">Good fit</th><td data-label="Sypo">The aim is small and medium apps, and people learning to code.</td><td data-label="Rust">Systems software, and apps that need close control of speed and memory.</td></tr>
       </tbody>
     </table>
-    <p>We have no speed or size figures to compare, because there is no Sypo compiler to measure. If you need to build something now, choose Rust or another language that already works.</p>
+    <p>We have no speed or size figures to compare, because we have not measured them. If you need to build something real now, choose Rust or another language that already works.</p>
   </div>
 </section>
     </main>
 
     <footer class="site-footer row">
       <div class="note">Status</div>
-      <div>Sypo is still being designed. There is no compiler yet, so you cannot run Sypo code today.</div>
+      <div>Sypo is an early experiment. A first compiler works for small apps, and the language will still change.</div>
     </footer>
   </div>
-  <script src="js/highlight.js"></script>
+  <script type="module" src="js/highlight.js"></script>
 </body>
 </html>
