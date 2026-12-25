@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn Sypo</title>
+  <meta name="description" content="Eight short Sypo lessons for complete beginners, one idea at a time.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sheet">
+    <header class="site-header row">
+      <a class="brand" href="index.html">Sypo</a>
+      <div>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="learn.html" aria-current="page">Learn</a>
+          <a href="compare.html">Compare</a>
+          <a href="roadmap.html">Roadmap</a>
+        </nav>
+        <button class="theme-toggle" type="button" hidden>Dark mode</button>
+      </div>
+    </header>
+
+    <main id="main">
+<section class="row">
+  <div class="note">For complete beginners</div>
+  <div>
+    <h1>Learn Sypo</h1>
+    <p class="lead">Eight short lessons with one idea in each. You do not need to have written code before.</p>
+    <p>You cannot run these examples yet, so read each one and predict what it does. Lessons 5 to 8 use <span class="tag">Proposed syntax</span>, which may change.</p>
+    <ol class="contents">
+      <li><a href="#first-app">Your first app</a></li>
+      <li><a href="#show">Showing text</a></li>
+      <li><a href="#remember">Remembering a value</a></li>
+      <li><a href="#button">Making a button</a></li>
+      <li><a href="#types">Kinds of values</a></li>
+      <li><a href="#if">Making a choice</a></li>
+      <li><a href="#lists">Working with lists</a></li>
+      <li><a href="#missing">When a value may be missing</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="lesson row" id="first-app">
+  <div class="note"><div class="lesson-number">1</div></div>
+  <div>
+    <h2>Your first app</h2>
+    <p>Every Sypo app starts with a name and a screen. Curly brackets <code>{ }</code> hold the things that belong together, so everything on the screen goes inside them.</p>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">app "Hello"
+screen {
+	show "Hello, world!"
+}</code></pre>
+</figure>
+    <p>The app is called Hello, and its screen has one line of text.</p>
+    <div class="try">
+      <strong>Your turn.</strong> Change the app so that it greets you by name.
+      <details>
+        <summary>Show the answer</summary>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">app "Hello"
+screen {
+	show "Hello, Linh!"
+}</code></pre>
+</figure>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="lesson row" id="show">
+  <div class="note"><div class="lesson-number">2</div></div>
+  <div>
+    <h2>Showing text</h2>
+    <p><code>show</code> puts text on the screen. Text always goes between double quotes. Each <code>show</code> adds a new line below the last one.</p>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">app "Today"
+screen {
+	show "Good morning"
+	show "You have maths at 8:00"
+}</code></pre>
+</figure>
+    <p>Two lines of text appear, in the same order as the code.</p>
+    <div class="try">
+      <strong>Your turn.</strong> Add a third line that says “Bring a ruler”.
+      <details>
+        <summary>Show the answer</summary>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">app "Today"
+screen {
+	show "Good morning"
+	show "You have maths at 8:00"
+	show "Bring a ruler"
+}</code></pre>
+</figure>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="lesson row" id="remember">
+  <div class="note"><div class="lesson-number">3</div></div>
+  <div>
+    <h2>Remembering a value</h2>
+    <p><code>remember</code> stores a value and gives it a name. Put that name in curly brackets inside text to show the value.</p>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">app "Score"
+remember score = 5
+screen {
+	show "Your score is {score}"
+}</code></pre>
+</figure>
+    <p>The screen says “Your score is 5”. If <code>score</code> changes, the text changes too.</p>
+    <div class="try">
+      <strong>Your turn.</strong> Remember a second value, <code>best</code>, that starts at 9. Show it on its own line.
+      <details>
+        <summary>Show the answer</summary>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">app "Score"
+remember score = 5
+remember best = 9
+screen {
+	show "Your score is {score}"
+	show "Your best is {best}"
+}</code></pre>
+</figure>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="lesson row" id="button">
+  <div class="note"><div class="lesson-number">4</div></div>
+  <div>
+    <h2>Making a button</h2>
+    <p><code>button</code> needs a label and a block of code. The code in the block runs each time someone taps the button.</p>
+<p>Read <code>count = count + 1</code> from right to left: take <code>count</code>, add 1, and store the result back in <code>count</code>.</p>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">app "Counter"
+remember count = 0
+screen {
+	show "Taps so far: {count}"
+	button "Tap here" {
+		count = count + 1
+	}
+}</code></pre>
+</figure>
+    <p>Each tap adds 1, and the text updates by itself.</p>
+    <div class="try">
+      <strong>Your turn.</strong> Add a second button that sets the count back to 0.
+      <details>
+        <summary>Show the answer</summary>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">app "Counter"
+remember count = 0
+screen {
+	show "Taps so far: {count}"
+	button "Tap here" {
+		count = count + 1
+	}
+	button "Start again" {
+		count = 0
+	}
+}</code></pre>
+</figure>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="lesson row" id="types">
+  <div class="note"><div class="lesson-number">5</div>
+    <span class="tag">Proposed syntax</span></div>
+  <div>
+    <h2>Kinds of values</h2>
+    <p>Every value has a type, such as <code>Number</code> or <code>Text</code>. Sypo looks at the first value and works the type out. You can also write the type yourself.</p>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">remember age = 17			 // Sypo works out: Number
+remember name: Text = "Linh"  // You say: Text</code></pre>
+</figure>
+    <p>A name keeps its type. Setting <code>age = "seventeen"</code> would be reported as a mistake before the app runs.</p>
+    <div class="try">
+      <strong>Your turn.</strong> What type would Sypo work out for <code>remember city = "Huế"</code>?
+      <details>
+        <summary>Show the answer</summary>
+<p><code>Text</code>, because the value is between double quotes.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="lesson row" id="if">
+  <div class="note"><div class="lesson-number">6</div>
+    <span class="tag">Proposed syntax</span></div>
+  <div>
+    <h2>Making a choice</h2>
+    <p><code>if</code> runs a block only when something is true. <code>else</code> covers every other case.</p>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">if score &gt;= 5 {
+	show "You passed"
+} else {
+	show "Try again"
+}</code></pre>
+</figure>
+    <p>With a score of 7 you see “You passed”. With a score of 3 you see “Try again”.</p>
+    <div class="try">
+      <strong>Your turn.</strong> What appears when the score is exactly 5?
+      <details>
+        <summary>Show the answer</summary>
+<p>“You passed”, because <code>&gt;=</code> means “greater than or equal to”.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="lesson row" id="lists">
+  <div class="note"><div class="lesson-number">7</div>
+    <span class="tag">Proposed syntax</span></div>
+  <div>
+    <h2>Working with lists</h2>
+    <p>A list keeps several values in order, between square brackets. <code>for</code> goes through the list and runs its block once for each value.</p>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">remember subjects = ["Maths", "Physics", "English"]
+screen {
+	for subject in subjects {
+		show "Study {subject}"
+	}
+}</code></pre>
+</figure>
+    <p>Three lines appear: “Study Maths”, “Study Physics” and “Study English”.</p>
+    <div class="try">
+      <strong>Your turn.</strong> How many lines appear if you add <code>"History"</code> to the list?
+      <details>
+        <summary>Show the answer</summary>
+<p>Four. The block runs once for each value in the list.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="lesson row" id="missing">
+  <div class="note"><div class="lesson-number">8</div>
+    <span class="tag">Proposed syntax</span></div>
+  <div>
+    <h2>When a value may be missing</h2>
+    <p>Many languages use null for “no value here”, and an app can crash if you forget to check for it. Sypo has no null. If a value may be missing, its type says so with <code>maybe</code>.</p>
+<figure class="code">
+<pre tabindex="0"><code data-lang="sypo">remember nickname: maybe Text = nothing
+screen {
+	if nickname has name {
+		show "Hi, {name}"
+	} else {
+		show "Hi there"
+	}
+}</code></pre>
+</figure>
+    <p><code>nickname</code> is empty here, so the screen says “Hi there”. Sypo would not let you use <code>nickname</code> as ordinary text until you check it.</p>
+    <div class="try">
+      <strong>Your turn.</strong> What appears if <code>nickname</code> starts as <code>"Bi"</code>?
+      <details>
+        <summary>Show the answer</summary>
+<p>“Hi, Bi”. The value is there, so <code>name</code> holds it inside the first block.</p>
+      </details>
+    </div>
+  </div>
+</section>
+    </main>
+
+    <footer class="site-footer row">
+      <div class="note">Status</div>
+      <div>Sypo is still being designed. There is no compiler yet, so you cannot run Sypo code today.</div>
+    </footer>
+  </div>
+  <script src="js/highlight.js"></script>
+</body>
+</html>

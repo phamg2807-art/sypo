@@ -1,0 +1,57 @@
+/* Pieces used on more than one page: code sheets, tags, buttons. */
+
+/* Code sheet. One indent (a tab) is exactly one grid square wide. */
+.code { margin: 1.25rem 0 0; min-width: 0; }
+.code figcaption { min-height: 1.75rem; margin-bottom: 0.4rem; color: var(--muted); font-size: 0.9375rem; }
+.code pre {
+  margin: 0;
+  padding: var(--cell);
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px) local 0 -1px / var(--cell) var(--cell),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) local -1px 0 / var(--cell) var(--cell);
+  line-height: var(--cell);
+  tab-size: var(--cell);
+}
+.code code { display: block; width: max-content; min-width: 100%; font-size: 0.9375rem; line-height: inherit; }
+.line { display: block; min-height: var(--cell); }
+
+.t-keyword { color: var(--ink); font-weight: 700; }
+.t-type { color: var(--ink); }
+.t-string { color: var(--string); }
+.t-value { color: var(--text); }
+.t-number { color: var(--number); }
+.t-comment { color: var(--muted); font-style: italic; }
+
+/* Marks anything that is planned rather than real. */
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border: 1.5px solid var(--red);
+  border-radius: 99px;
+  color: var(--red);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.tag.is-active { background: var(--red); color: var(--paper); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .code code { font-size: 0.8125rem; }
+}

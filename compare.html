@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sypo and Rust compared</title>
+  <meta name="description" content="The same counter app written in Sypo and in Rust, with an honest list of differences.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sheet">
+    <header class="site-header row">
+      <a class="brand" href="index.html">Sypo</a>
+      <div>
+        <nav aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="learn.html">Learn</a>
+          <a href="compare.html" aria-current="page">Compare</a>
+          <a href="roadmap.html">Roadmap</a>
+        </nav>
+        <button class="theme-toggle" type="button" hidden>Dark mode</button>
+      </div>
+    </header>
+
+    <main id="main">
+<section class="row">
+  <div class="note">Same app, two languages</div>
+  <div>
+    <h1>Sypo and Rust</h1>
+    <p class="lead">Both versions show a number and a button that adds 1 to it. The Rust version works today. The Sypo version is a design.</p>
+    <div class="versus">
+<figure class="code">
+<figcaption>Sypo, counter.sp <span class="tag">Not runnable yet</span></figcaption>
+<pre tabindex="0"><code data-lang="sypo">app "Counter"
+remember count = 0
+screen {
+	show "Taps so far: {count}"
+	button "Tap here" {
+		count = count + 1
+	}
+}</code></pre>
+</figure>
+<figure class="code">
+<figcaption>Rust, main.rs, with the eframe 0.38 library</figcaption>
+<pre tabindex="0"><code data-lang="rust">use eframe::egui;
+
+struct Counter {
+	count: i32,
+}
+
+impl eframe::App for Counter {
+	fn ui(&amp;mut self, ui: &amp;mut egui::Ui, _frame: &amp;mut eframe::Frame) {
+		ui.label(format!("Taps so far: {}", self.count));
+		if ui.button("Tap here").clicked() {
+			self.count += 1;
+		}
+	}
+}
+
+fn main() -&gt; eframe::Result {
+	eframe::run_native(
+		"Counter",
+		eframe::NativeOptions::default(),
+		Box::new(|_cc| Ok(Box::new(Counter { count: 0 }))),
+	)
+}</code></pre>
+</figure>
+    </div>
+  </div>
+</section>
+
+<section class="row">
+  <div class="note">Why Rust needs more here</div>
+  <div>
+    <h2>What the extra Rust code does</h2>
+    <p>Rust is a general-purpose language, so screens come from a library. The extra lines load that library, define where the count is kept, and open the window.</p>
+    <p>Sypo is being designed mainly for apps, so it can take care of those steps itself. The cost is less control over how they happen.</p>
+  </div>
+</section>
+
+<section class="row">
+  <div class="note"><span class="tag">Sypo column: goals</span></div>
+  <div>
+    <h2>The main differences</h2>
+    <table>
+      <thead><tr><td></td><th scope="col">Sypo</th><th scope="col">Rust</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Can you use it today?</th><td data-label="Sypo">No. It is still being designed.</td><td data-label="Rust">Yes. It is mature, with a large set of libraries and tools.</td></tr>
+        <tr><th scope="row">Memory</th><td data-label="Sypo">Automatic. The plan is to rely on the JavaScript engine to clean up.</td><td data-label="Rust">You follow ownership and borrowing rules, which the compiler checks. In return you get precise control.</td></tr>
+        <tr><th scope="row">Missing values</th><td data-label="Sypo">No null. The proposed type is <code>maybe</code>.</td><td data-label="Rust">No null in ordinary code either. The type is <code>Option</code>.</td></tr>
+        <tr><th scope="row">Types</th><td data-label="Sypo">Strict, and mostly worked out for you.</td><td data-label="Rust">Strict, and often worked out for you inside functions.</td></tr>
+        <tr><th scope="row">Screens</th><td data-label="Sypo">Part of the language.</td><td data-label="Rust">Added with a library. There are several to choose from.</td></tr>
+        <tr><th scope="row">Good fit</th><td data-label="Sypo">Small and medium apps, and people learning to code.</td><td data-label="Rust">Systems software, and apps that need close control of speed and memory.</td></tr>
+      </tbody>
+    </table>
+    <p>We have no speed or size figures to compare, because there is no Sypo compiler to measure. If you need to build something now, choose Rust or another language that already works.</p>
+  </div>
+</section>
+    </main>
+
+    <footer class="site-footer row">
+      <div class="note">Status</div>
+      <div>Sypo is still being designed. There is no compiler yet, so you cannot run Sypo code today.</div>
+    </footer>
+  </div>
+  <script src="js/highlight.js"></script>
+</body>
+</html>

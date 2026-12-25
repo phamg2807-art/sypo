@@ -1,0 +1,84 @@
+/* Rules that belong to a single page. */
+
+/* Home: live demo */
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 1.75rem;
+}
+.demo .code { margin: 0; }
+.demo [data-part] { transition: background-color 0.15s, box-shadow 0.15s; }
+.demo .line[data-part] { cursor: pointer; }
+.demo .line.is-linked { background: var(--mark); box-shadow: -6px 0 var(--mark), inset -3px 0 var(--ink); }
+.live-value { margin-left: 2ch; color: var(--red); }
+.is-linked .live-value { color: var(--text); }
+
+.phone {
+  width: min(100%, 17rem);
+  margin: 0 auto;
+  border: 3px solid var(--text);
+  border-radius: 2rem;
+  background: var(--paper);
+  overflow: hidden;
+}
+.phone-title { margin: 0; padding: 1.1rem 1.25rem 0.8rem; border-bottom: 1px solid var(--rule); font-weight: 600; text-align: center; }
+.phone-screen { display: grid; align-content: center; justify-items: center; gap: 1.25rem; min-height: 20rem; padding: 1.25rem; }
+.phone-screen p { margin: 0; padding: 0.25rem 0.6rem; font-size: 1.1875rem; font-variant-numeric: tabular-nums; }
+.phone-button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.phone-button:active { transform: translateY(2px); }
+.phone .is-linked { background-color: var(--mark); }
+.phone-button.is-linked { background-color: var(--ink); box-shadow: 0 0 0 4px var(--paper), 0 0 0 8px var(--ink); }
+
+/* Home: goals */
+.goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 3rem; margin-top: 2rem; }
+.goals dt { font-size: 1.1875rem; font-weight: 600; }
+.goals dd { margin: 0.35rem 0 0; }
+
+/* Learn */
+.contents { columns: 2; max-width: 40rem; padding-left: 1.4rem; }
+.contents a { line-height: 2.2; }
+.lesson-number { color: var(--ink); font-size: 2.5rem; font-weight: 600; line-height: 1; }
+.lesson { scroll-margin-top: 1rem; }
+.lesson .tag { margin-top: 0.75rem; }
+.lesson .code { max-width: calc(var(--cell) * 24 + 1px); }
+.try { max-width: 64ch; margin-top: 1.25rem; }
+.try summary { padding-block: 0.6rem; color: var(--ink); font-weight: 500; cursor: pointer; }
+.try .code { margin-top: 0.5rem; }
+
+/* Compare */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
+.versus .code { margin: 0; }
+table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; }
+th, td { padding: 0.9rem 1.25rem 0.9rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+thead :is(th, td) { border-bottom: 2px solid var(--text); }
+tbody th { width: 22%; font-weight: 600; }
+
+/* Roadmap */
+.stage-list { margin: 0; padding: 0; list-style: none; }
+.stage-list > li { max-width: none; }
+.stage-list ul { padding-left: 1.2rem; }
+.done-when { font-weight: 500; }
+
+@media (max-width: 960px) {
+  .versus { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .demo, .goals { grid-template-columns: minmax(0, 1fr); }
+  .demo, .goals { gap: 1.75rem; }
+  .phone-screen { min-height: 13rem; }
+  .contents { columns: 1; }
+  .lesson { display: block; padding-left: var(--gap); }
+  .lesson > .note { display: flex; align-items: center; gap: 0.9rem; }
+  .lesson .tag { margin-top: 0; }
+
+  /* Each table row becomes a small block with labelled cells. */
+  thead { display: none; }
+  tbody tr { display: block; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  tbody th, td { display: block; width: auto; padding: 0.2rem 0; border: 0; }
+  td::before { content: attr(data-label) ": "; color: var(--ink); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo [data-part] { transition: none; }
+}

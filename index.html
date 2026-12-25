@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sypo: apps in code you can read</title>
+  <meta name="description" content="Sypo is a programming language in design for building phone and computer apps with readable code.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sheet">
+    <header class="site-header row">
+      <a class="brand" href="index.html">Sypo</a>
+      <div>
+        <nav aria-label="Main">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="learn.html">Learn</a>
+          <a href="compare.html">Compare</a>
+          <a href="roadmap.html">Roadmap</a>
+        </nav>
+        <button class="theme-toggle" type="button" hidden>Dark mode</button>
+      </div>
+    </header>
+
+    <main id="main">
+<section class="row">
+  <div class="note">In design, no compiler yet</div>
+  <div>
+    <h1>Build apps in code you can read.</h1>
+    <p class="lead">Sypo is a new programming language for phone and computer apps. It aims to be lighter and easier to learn than Rust, and easy to change months later.</p>
+    <p class="actions"><a class="button" href="learn.html">Start lesson 1</a> <a href="compare.html">Compare it with Rust</a></p>
+  </div>
+</section>
+
+<section class="row">
+  <div class="note">Tap a line to see what it makes. Then tap the button in the app.</div>
+  <div>
+    <h2>Eight lines, one app</h2>
+    <p>The code says what to remember and what to show. When <code>count</code> changes, the screen follows.</p>
+    <div class="demo">
+<figure class="code">
+<figcaption>counter.sp</figcaption>
+<pre tabindex="0"><code data-lang="sypo">app "Counter"
+remember count = 0
+screen {
+	show "Taps so far: {count}"
+	button "Tap here" {
+		count = count + 1
+	}
+}</code></pre>
+</figure>
+      <div class="phone" role="group" aria-label="Counter app, simulated">
+        <p class="phone-title" data-part="title">Counter</p>
+        <div class="phone-screen" data-part="screen">
+          <p data-part="text" aria-live="polite">Taps so far: 0</p>
+          <button class="button phone-button" type="button" data-part="button">Tap here</button>
+        </div>
+      </div>
+    </div>
+    <p>This app is a simulation written in JavaScript. It shows how the Sypo code is meant to behave.</p>
+  </div>
+</section>
+
+<section class="row">
+  <div class="note"><span class="tag">Design goals</span></div>
+  <div>
+    <h2>What Sypo is aiming for</h2>
+    <p>These describe the language we want to build. None of them has been built or measured yet.</p>
+    <dl class="goals">
+      <div><dt>Reads like instructions</dt><dd>Words such as <code>remember</code>, <code>show</code> and <code>button</code> say what they do, so you can come back later and still follow your own code.</dd></div>
+      <div><dt>Catches mistakes early</dt><dd>Types are strict, but Sypo works most of them out for you. There is no null, so a missing value cannot surprise you.</dd></div>
+      <div><dt>Looks after memory for you</dt><dd>Memory is managed automatically. There is no borrow checker and there are no lifetimes to learn.</dd></div>
+      <div><dt>Screens are part of the language</dt><dd>You write text, buttons and layout in Sypo itself, right next to the data they use.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="row">
+  <div class="note"><span class="tag">Planned</span></div>
+  <div>
+    <h2>How it will run</h2>
+    <p>The plan is to translate Sypo into JavaScript and run it as a web app that people can install on a phone or computer. One project would cover both.</p>
+    <p><a href="roadmap.html">See the roadmap</a></p>
+  </div>
+</section>
+    </main>
+
+    <footer class="site-footer row">
+      <div class="note">Status</div>
+      <div>Sypo is still being designed. There is no compiler yet, so you cannot run Sypo code today.</div>
+    </footer>
+  </div>
+  <script src="js/highlight.js"></script>
+  <script src="js/demo.js"></script>
+</body>
+</html>

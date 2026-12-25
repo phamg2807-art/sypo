@@ -1,0 +1,2 @@
+# GitHub reads .sp as SourcePawn by default. Sypo is not a known language yet.
+*.sp linguist-language=Text
